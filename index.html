@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b1e">
+  <title>PharmaSim — Pharmacokinetic Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script id="cheerpj-loader" src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="PharmaSim home">
+        <span class="brand-mark">P</span>
+        <span>PHARMA<span class="brand-light">SIM</span></span>
+      </a>
+      <button class="fullscreen-button" id="fullscreen-button" type="button">⛶ <span>Fullscreen</span></button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-dot"></span> BROWSER-POWERED JAVA SIMULATION</p>
+        <h1>Pharma<span>Sim</span></h1>
+        <p class="intro">Explore pharmacokinetics with the actual Java simulator, running right here in your browser.</p>
+      </div>
+      <div class="hero-badge"><span>JAVA</span><strong>17</strong><small>REAL RUNTIME</small></div>
+    </section>
+
+    <nav class="tabs" aria-label="PharmaSim sections" role="tablist">
+      <button class="tab active" id="tab-simulator" role="tab" aria-selected="true" aria-controls="panel-simulator" data-panel="simulator"><span class="tab-icon">◈</span> Simulator</button>
+      <button class="tab" id="tab-console" role="tab" aria-selected="false" aria-controls="panel-console" data-panel="console"><span class="tab-icon">›_</span> Console tests</button>
+      <button class="tab" id="tab-source" role="tab" aria-selected="false" aria-controls="panel-source" data-panel="source"><span class="tab-icon">{ }</span> Source code</button>
+    </nav>
+
+    <section class="panel active" id="panel-simulator" role="tabpanel" aria-labelledby="tab-simulator">
+      <div class="panel-heading">
+        <div><p class="eyebrow">LIVE JAVA APPLICATION</p><h2>Simulator <span class="live-pill">READY TO RUN</span></h2></div>
+        <div class="runtime-label"><span class="status-light"></span> CheerpJ Java 17</div>
+      </div>
+      <div class="simulator-frame" id="simulator-container">
+        <div class="simulator-loading" id="simulator-loading">
+          <div class="loader-orbit"><span></span><i></i><b></b></div>
+          <h3>Warming up the JVM</h3>
+          <p>First load takes a few seconds while the Java runtime starts.</p>
+          <div class="loading-track"><span></span></div>
+          <p class="loading-status" id="simulator-status">Preparing simulator…</p>
+        </div>
+        <div class="simulator-display" id="simulator-display"></div>
+      </div>
+      <p class="fine-print"><span class="accent-cyan">●</span> The original Java Swing app is running in this page. Your simulation stays on your device.</p>
+    </section>
+
+    <section class="panel" id="panel-console" role="tabpanel" aria-labelledby="tab-console" hidden>
+      <div class="panel-heading">
+        <div><p class="eyebrow">JAVA MAIN: PHARMASIM.DEMO</p><h2>Console tests</h2></div>
+        <button class="run-button" id="run-demo" type="button"><span>▶</span> Run Java tests</button>
+      </div>
+      <div class="terminal-card">
+        <div class="terminal-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>pharmasim — console</span><span class="terminal-state" id="console-state">READY</span></div>
+        <pre class="terminal-output" id="console-output" aria-live="polite"><span class="terminal-placeholder">Select “Run Java tests” to execute the real pharmasim.Demo main class.</span></pre>
+      </div>
+      <p class="fine-print">Output is captured from the Java process and displayed here when the tests finish.</p>
+    </section>
+
+    <section class="panel" id="panel-source" role="tabpanel" aria-labelledby="tab-source" hidden>
+      <div class="panel-heading source-heading">
+        <div><p class="eyebrow">THE CODE BEHIND THE SIMULATION</p><h2>Source code</h2></div>
+        <span class="source-count" id="source-count">Loading Java files…</span>
+      </div>
+      <div class="source-explorer">
+        <aside class="file-sidebar" aria-label="Java source files">
+          <div class="sidebar-title"><span class="folder-icon">▸</span> pharmasim <span class="file-total" id="file-total"></span></div>
+          <div class="file-list" id="file-list"></div>
+        </aside>
+        <div class="code-view">
+          <div class="code-toolbar"><span class="java-file-icon">J</span><span id="selected-file">Choose a Java file</span><span class="code-language">JAVA</span></div>
+          <pre><code class="language-java" id="source-code">Select a source file to view the original project code.</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <footer><span>PHARMASIM <b>·</b> JAVA, RUNNING ON YOUR DEVICE</span><span>Built with <a href="https://cheerpj.com/" target="_blank" rel="noreferrer">CheerpJ</a></span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
